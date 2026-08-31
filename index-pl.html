@@ -466,6 +466,7 @@
   }
   table.teams {
     width: 100%;
+    min-width: 780px;
     border-collapse: collapse;
     font-size: 13.5px;
     font-variant-numeric: tabular-nums;
@@ -493,8 +494,7 @@
     display: flex;
     align-items: baseline;
     gap: 8px;
-    min-width: 0;
-    flex-wrap: wrap;
+    white-space: nowrap;
   }
   .team-code {
     font-family: 'IBM Plex Mono', monospace;
@@ -510,6 +510,7 @@
   .team-full {
     font-weight: 500;
     color: var(--ink);
+    white-space: nowrap;
   }
   .time-col {
     font-family: 'IBM Plex Mono', monospace;
@@ -548,7 +549,6 @@
   .opponents {
     font-size: 12px;
     color: var(--ink-2);
-    min-width: 0;
     line-height: 1.5;
   }
   .opponents .op {

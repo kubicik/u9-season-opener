@@ -466,6 +466,7 @@
   }
   table.teams {
     width: 100%;
+    min-width: 780px;
     border-collapse: collapse;
     font-size: 13.5px;
     font-variant-numeric: tabular-nums;
@@ -493,8 +494,7 @@
     display: flex;
     align-items: baseline;
     gap: 8px;
-    min-width: 0;
-    flex-wrap: wrap;
+    white-space: nowrap;
   }
   .team-code {
     font-family: 'IBM Plex Mono', monospace;
@@ -510,6 +510,7 @@
   .team-full {
     font-weight: 500;
     color: var(--ink);
+    white-space: nowrap;
   }
   .time-col {
     font-family: 'IBM Plex Mono', monospace;
@@ -548,7 +549,6 @@
   .opponents {
     font-size: 12px;
     color: var(--ink-2);
-    min-width: 0;
     line-height: 1.5;
   }
   .opponents .op {
@@ -887,24 +887,6 @@
     <h2>Harmonogram po kolech</h2>
     <p class="section-hint">Časomíra běží centrálně. Každý blok: 18 min hra + 2 min střídání.</p>
     <div class="rounds" id="rounds"></div>
-  </section>
-
-  <!-- RULES -->
-  <section>
-    <div class="notes">
-      <h3>Pravidla a poznámky</h3>
-      <p><span class="rule-badge">1</span> <strong>12 týmů</strong> — FK Fotbal Frýdek-Místek se z turnaje odhlásil. Každý tým odehraje 7 nebo 8 zápasů: 8 týmů má 8 (OPA, TRI, JAK, NJ2, RAC, BRZ, VSE, PRO), 4 týmy mají 7 (NJ1, JAB, VIT, HLU). Všech 46 zápasů jsou unikátní páry, žádné odvety.</p>
-      <p><span class="rule-badge">2</span> <strong>Všechny pozdější týmy mají 8 zápasů</strong> — RAC, BRZ, VSE, PRO odehrají po 8 zápasech. Domácí týmy NJ1, JAB, VIT, HLU mají 7 zápasů (o jeden méně, aby matematika vyšla).</p>
-      <p><span class="rule-badge">3</span> <strong>Pauzy:</strong> <strong>VIT, HLU, RAC, BRZ mají 1 pauzu</strong>. 4 týmy mají 2 pauzy (NJ1, JAB, VSE, PRO). 4 týmy mají 3 pauzy (OPA, TRI, JAK, NJ2).</p>
-      <p><span class="rule-badge">4</span> <strong>Pozdější týmy dojíždí:</strong> Vsetín a Prostějov v 09:20 (kolo 3), Racibórz a Brzezina v 09:40 (kolo 4).</p>
-      <p><span class="rule-badge">5</span> <strong>Kolo 12 (12:20–12:38):</strong> menší obsazenost (2 zápasy) — dohrávají pozdější týmy z dálky mezi sebou.</p>
-      <p style="margin-top:10px; font-size: 12px; color: var(--muted);">
-        <strong>Přehled pauz:</strong> <strong>1 pauza</strong> — VIT, HLU, RAC, BRZ (4 týmy). <strong>2 pauzy</strong> — NJ1, JAB, VSE, PRO (4 týmy). <strong>3 pauzy</strong> — OPA, TRI, JAK, NJ2 (4 týmy).
-      </p>
-      <p style="margin-top:14px; padding-top:12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted);">
-        Rozpis vygenerován řešitelem podmínek (CP-SAT, optimum). 92 týmoslotů = 46 zápasů × 2 týmy. Bez kolizí, bez duplikátů soupeřů.
-      </p>
-    </div>
   </section>
 
 </div>
