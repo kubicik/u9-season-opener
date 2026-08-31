@@ -1,0 +1,876 @@
+<title>Otvírák sezóny MLP U9</title>
+<meta name="description" content="Informace pro trenéry, hráče a rodiče — program, šatny, občerstvení, parkování">
+
+<style>
+  :root {
+    --ground: #f7f5f0;
+    --surface: #ffffff;
+    --line: #d9d5c9;
+    --line-strong: #b8b3a3;
+    --ink: #1a1d1c;
+    --ink-2: #4a4d47;
+    --muted: #7a7d74;
+    --pitch: #1e5b3a;
+    --pitch-2: #2a7a4e;
+    --amber: #c67a1e;
+    --amber-tint: #f4e5cf;
+    --grey-tint: #ece9df;
+    --danger: #a8391c;
+    --shadow: 0 1px 2px rgba(20, 25, 22, 0.04);
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --ground: #14171a;
+      --surface: #1c1f22;
+      --line: #2b2f33;
+      --line-strong: #3d4247;
+      --ink: #e8ebe6;
+      --ink-2: #b3b6b0;
+      --muted: #8a8d87;
+      --pitch: #6db28a;
+      --pitch-2: #82c4a0;
+      --amber: #e8a24f;
+      --amber-tint: #3a2f1a;
+      --grey-tint: #23272b;
+      --danger: #e07454;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #14171a;
+    --surface: #1c1f22;
+    --line: #2b2f33;
+    --line-strong: #3d4247;
+    --ink: #e8ebe6;
+    --ink-2: #b3b6b0;
+    --muted: #8a8d87;
+    --pitch: #6db28a;
+    --pitch-2: #82c4a0;
+    --amber: #e8a24f;
+    --amber-tint: #3a2f1a;
+    --grey-tint: #23272b;
+    --danger: #e07454;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  section[id], .info-card[id] { scroll-margin-top: 20px; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* HEADER */
+  .head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 32px;
+  }
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pitch);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin: 0 0 4px;
+    text-wrap: balance;
+  }
+  .date-line {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .head-meta {
+    text-align: right;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .head-meta strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* KPI ROW */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 40px;
+  }
+  .kpi {
+    background: var(--surface);
+    padding: 18px 16px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.9rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-top: 4px;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 40px;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .nav a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .nav a:hover {
+    background: var(--grey-tint);
+    color: var(--ink);
+  }
+  .nav a .nav-icon {
+    display: inline-block;
+    margin-right: 6px;
+    font-size: 14px;
+    opacity: 0.7;
+  }
+  @media (max-width: 640px) {
+    .nav { flex-direction: column; gap: 2px; }
+    .nav a { text-align: left; flex: none; }
+  }
+
+  /* INFO GRID */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  @media (max-width: 900px) {
+    .info-grid { grid-template-columns: 1fr; }
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 24px 24px 22px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .info-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 42px;
+    height: 3px;
+    background: var(--pitch);
+  }
+  .info-card.amber::before { background: var(--amber); }
+  .info-card.pitch::before { background: var(--pitch-2); }
+  .info-card-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .info-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+    opacity: 0.85;
+  }
+  .info-card h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: balance;
+  }
+  .info-card p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .info-card p:last-child { margin-bottom: 0; }
+  .info-card strong { color: var(--ink); font-weight: 600; }
+  .info-card .highlight {
+    display: block;
+    padding: 10px 12px;
+    background: var(--grey-tint);
+    border-left: 3px solid var(--pitch);
+    margin: 10px 0 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .info-card.amber .highlight { border-left-color: var(--amber); }
+  .info-card .addr {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .info-card .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--pitch);
+    color: var(--surface);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: 3px;
+    margin-top: 8px;
+    transition: background 0.15s;
+  }
+  .info-card .map-link:hover { background: var(--pitch-2); }
+  .info-card ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .info-card ul li {
+    padding: 5px 0 5px 22px;
+    position: relative;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    border-bottom: 1px dashed var(--line);
+  }
+  .info-card ul li:last-child { border-bottom: none; }
+  .info-card ul li::before {
+    content: "→";
+    position: absolute;
+    left: 4px;
+    top: 5px;
+    color: var(--pitch);
+    font-weight: 600;
+  }
+  .info-card.amber ul li::before { color: var(--amber); }
+
+  /* SECTION */
+  section { margin-bottom: 48px; }
+  h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: 1.7rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .section-hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 20px;
+  }
+
+  /* TEAM TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  table.teams {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.teams th {
+    background: var(--grey-tint);
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+  table.teams td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  table.teams tbody tr:last-child td { border-bottom: none; }
+  table.teams tbody tr:hover td { background: var(--grey-tint); }
+  .team-name {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 210px;
+  }
+  .team-code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--pitch);
+    background: transparent;
+    padding: 2px 6px;
+    border: 1px solid var(--pitch);
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+  }
+  .team-full {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .time-col {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    white-space: nowrap;
+    width: 68px;
+  }
+  .vyvoj {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .vyvoj .p {
+    color: var(--amber);
+    font-weight: 700;
+  }
+  .num-cell {
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+  }
+  .games-count {
+    display: inline-block;
+    min-width: 22px;
+    padding: 2px 7px;
+    background: var(--pitch);
+    color: var(--surface);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .games-count.warn { background: var(--amber); }
+  .opponents {
+    font-size: 12px;
+    color: var(--ink-2);
+    max-width: 340px;
+    line-height: 1.5;
+  }
+  .opponents .op {
+    display: inline-block;
+    padding: 1px 5px;
+    margin: 1px 2px 1px 0;
+    background: var(--grey-tint);
+    border-radius: 3px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink);
+  }
+
+  /* ROUND CARDS */
+  .rounds {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 780px) {
+    .rounds { grid-template-columns: 1fr; }
+  }
+  .round-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 18px 20px 16px;
+    box-shadow: var(--shadow);
+  }
+  .round-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .round-num {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .round-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .round-n {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .round-time {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--pitch);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .match-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .match {
+    display: grid;
+    grid-template-columns: 44px 1fr auto 1fr;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .match:last-child { border-bottom: none; }
+  .match-field {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .m-team {
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 13.5px;
+  }
+  .m-team.right { text-align: right; }
+  .m-vs {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 0 12px;
+  }
+  .round-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+  }
+  .foot-row {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .foot-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    min-width: 90px;
+  }
+  .foot-teams {
+    color: var(--ink-2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .foot-teams.pause { color: var(--amber); font-weight: 500; }
+  .foot-teams.arriving { color: var(--pitch); }
+  .foot-teams.done { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--muted); }
+
+  /* RULES / NOTES */
+  .notes {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--pitch);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+  .notes h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: 1.15rem;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .notes p {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .notes p:last-child { margin: 0; }
+  .notes .rule-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    background: var(--amber-tint);
+    color: var(--amber);
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-right: 4px;
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: white; color: black; font-size: 11px; }
+    .page { max-width: 100%; padding: 12px; }
+    .rounds { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .round-card { break-inside: avoid; padding: 8px 10px; box-shadow: none; }
+    h1 { font-size: 1.6rem; }
+    section { margin-bottom: 16px; }
+    .kpi-row { margin-bottom: 16px; }
+    .head { margin-bottom: 16px; padding-bottom: 12px; }
+  }
+
+  @media (max-width: 640px) {
+    .page { padding: 24px 16px; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .head { grid-template-columns: 1fr; align-items: start; }
+    .head-meta { text-align: left; }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+
+<div class="page">
+
+  <header class="head">
+    <div>
+      <div class="eyebrow">Turnaj U9 · Informace &amp; program</div>
+      <h1>Otvírák sezóny MLP</h1>
+      <p class="date-line">Sobota 5. září 2026 &nbsp;·&nbsp; FK Nový Jičín</p>
+    </div>
+    <div class="head-meta">
+      <div><strong>12</strong> týmů &nbsp;·&nbsp; <strong>12</strong> kol</div>
+      <div><strong>46</strong> zápasů &nbsp;·&nbsp; <strong>4</strong> hřiště</div>
+      <div>08:40 → 12:38 &nbsp;·&nbsp; kolo à 20 min</div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="#misto"><span class="nav-icon">📍</span>Kde nás najdete</a>
+    <a href="#satny"><span class="nav-icon">🚪</span>Šatny</a>
+    <a href="#obcerstveni"><span class="nav-icon">🥨</span>Občerstvení</a>
+    <a href="#tymy"><span class="nav-icon">⚽</span>Týmy</a>
+    <a href="#harmonogram"><span class="nav-icon">⏱️</span>Harmonogram</a>
+  </nav>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Start</div>
+      <div class="kpi-value">08:40</div>
+      <div class="kpi-sub">Kolo 1 – zahájení</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Poslední zápas</div>
+      <div class="kpi-value">12:38</div>
+      <div class="kpi-sub">Konec kola 12</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Blok</div>
+      <div class="kpi-value">18 + 2</div>
+      <div class="kpi-sub">hra + přestávka (min)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Zápasů celkem</div>
+      <div class="kpi-value">46</div>
+      <div class="kpi-sub">Bez odvet</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Na tým</div>
+      <div class="kpi-value">7–8</div>
+      <div class="kpi-sub">max 3 pauzy</div>
+    </div>
+  </div>
+
+  <!-- INFO CARDS -->
+  <div class="info-grid">
+    <div class="info-card pitch" id="misto">
+      <div class="info-card-head">
+        <span class="info-icon">📍</span>
+        <h3>Kde nás najdete</h3>
+      </div>
+      <p>Hlavní fotbalové hřiště s <strong>umělou trávou</strong> v areálu stadionu FK Nový Jičín.</p>
+      <span class="addr">Boženy Němcové 537/17<br>741 01 Nový Jičín</span>
+      <a href="https://www.google.com/maps/search/?api=1&query=Bo%C5%BEeny+N%C4%9Bmcov%C3%A9+537%2F17%2C+741+01+Nov%C3%BD+Ji%C4%8D%C3%ADn" target="_blank" rel="noopener" class="map-link">Otevřít v mapě →</a>
+      <p style="margin-top:14px; font-size: 13px;">Doporučujeme dorazit s alespoň <strong>30min rezervou</strong> před prvním zápasem — parkování v okolí stadionu, dbejte prosím dopravního značení.</p>
+    </div>
+
+    <div class="info-card" id="satny">
+      <div class="info-card-head">
+        <span class="info-icon">🚪</span>
+        <h3>Šatny</h3>
+      </div>
+      <p>K dispozici bude <strong>6 šaten v hale ABC</strong> pro převléknutí a osprchování.</p>
+      <span class="highlight"><strong>Rozdělení týmů do šaten</strong> bude vyvěšeno na dveřích u vchodu do haly.</span>
+      <ul>
+        <li>Šatny se <strong>neuzamykají</strong> — pořadatel neručí za odložené věci</li>
+        <li>Cenné věci si vezměte <strong>k sobě do batohu</strong> nebo <strong>zamkněte do auta</strong></li>
+        <li>Šatny jsou <strong>sdílené</strong> (2–3 týmy na jednu)</li>
+      </ul>
+    </div>
+
+    <div class="info-card amber" id="obcerstveni">
+      <div class="info-card-head">
+        <span class="info-icon">🥨</span>
+        <h3>Občerstvení &amp; startovné</h3>
+      </div>
+      <p>V areálu bude po celou dobu turnaje <strong>bufet</strong> pro hráče, trenéry i rodiče.</p>
+      <span class="highlight"><strong>Bufet je jediný zdroj příjmu pořadatele</strong> — funguje zároveň jako forma startovného. Na místě bude <strong>kasička na dobrovolné startovné</strong>.</span>
+      <p style="font-size: 13px;">Prosíme týmy i rodiče o podporu bufetu 🙏 — děkujeme, že se turnaj může konat!</p>
+    </div>
+  </div>
+
+  <!-- OVERVIEW TABLE -->
+  <section id="tymy">
+    <h2>Přehled týmů</h2>
+    <p class="section-hint">Sloupec <em>Vývoj</em> ukazuje pořadí odehraných bloků a pauz (např. <span class="vyvoj">4-<span class="p">P</span>-2-<span class="p">P</span>-2</span> = 4 zápasy, pauza, 2 zápasy, pauza, 2 zápasy).</p>
+    <div class="table-wrap">
+      <table class="teams">
+        <thead>
+          <tr>
+            <th>Tým</th>
+            <th>Začátek</th>
+            <th>Konec</th>
+            <th>Vývoj</th>
+            <th style="text-align:center;">Pauzy</th>
+            <th style="text-align:center;">Zápasů</th>
+            <th>Soupeři v pořadí</th>
+          </tr>
+        </thead>
+        <tbody id="teams-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ROUND CARDS -->
+  <section id="harmonogram">
+    <h2>Harmonogram po kolech</h2>
+    <p class="section-hint">Časomíra běží centrálně. Každý blok: 18 min hra + 2 min střídání.</p>
+    <div class="rounds" id="rounds"></div>
+  </section>
+
+  <!-- RULES -->
+  <section>
+    <div class="notes">
+      <h3>Pravidla a poznámky</h3>
+      <p><span class="rule-badge">1</span> <strong>12 týmů</strong> — FK Fotbal Frýdek-Místek se z turnaje odhlásil. Každý tým odehraje 7 nebo 8 zápasů: 8 týmů má 8 (OPA, TRI, JAK, NJ2, RAC, BRZ, VSE, PRO), 4 týmy mají 7 (NJ1, JAB, VIT, HLU). Všech 46 zápasů jsou unikátní páry, žádné odvety.</p>
+      <p><span class="rule-badge">2</span> <strong>Všechny pozdější týmy mají 8 zápasů</strong> — RAC, BRZ, VSE, PRO odehrají po 8 zápasech. Domácí týmy NJ1, JAB, VIT, HLU mají 7 zápasů (o jeden méně, aby matematika vyšla).</p>
+      <p><span class="rule-badge">3</span> <strong>Pauzy:</strong> <strong>VIT, HLU, RAC, BRZ mají 1 pauzu</strong>. 4 týmy mají 2 pauzy (NJ1, JAB, VSE, PRO). 4 týmy mají 3 pauzy (OPA, TRI, JAK, NJ2).</p>
+      <p><span class="rule-badge">4</span> <strong>Pozdější týmy dojíždí:</strong> Vsetín a Prostějov v 09:20 (kolo 3), Racibórz a Brzezina v 09:40 (kolo 4).</p>
+      <p><span class="rule-badge">5</span> <strong>Kolo 12 (12:20–12:38):</strong> menší obsazenost (2 zápasy) — dohrávají pozdější týmy z dálky mezi sebou.</p>
+      <p style="margin-top:10px; font-size: 12px; color: var(--muted);">
+        <strong>Přehled pauz:</strong> <strong>1 pauza</strong> — VIT, HLU, RAC, BRZ (4 týmy). <strong>2 pauzy</strong> — NJ1, JAB, VSE, PRO (4 týmy). <strong>3 pauzy</strong> — OPA, TRI, JAK, NJ2 (4 týmy).
+      </p>
+      <p style="margin-top:14px; padding-top:12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted);">
+        Rozpis vygenerován řešitelem podmínek (CP-SAT, optimum). 92 týmoslotů = 46 zápasů × 2 týmy. Bez kolizí, bez duplikátů soupeřů.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const FULL_NAMES = {
+  "NJ1": "FK Nový Jičín 1",
+  "NJ2": "FK Nový Jičín 2",
+  "JAB": "1.FK Jablunkov",
+  "VIT": "MFK Vítkovice",
+  "OPA": "SFC Opava",
+  "TRI": "FK Třinec",
+  "HLU": "FC Hlučín",
+  "JAK": "TJ Tatran Jakubčovice",
+  "RAC": "Unia Racibórz 🇵🇱",
+  "BRZ": "LKS Brzezina Osiek 🇵🇱",
+  "VSE": "FC Fastav Vsetín",
+  "PRO": "1.SK Prostějov",
+};
+
+const TEAMS = [
+  { code: "NJ1", start: "08:40", end: "11:38", vyvoj: "2-P-1-P-4", pauses: 2, games: 7, opps: ["TRI","OPA","PRO","VSE","VIT","RAC","NJ2"] },
+  { code: "JAB", start: "08:40", end: "11:38", vyvoj: "5-P-1-P-1", pauses: 2, games: 7, opps: ["HLU","JAK","PRO","BRZ","VIT","NJ2","TRI"] },
+  { code: "VIT", start: "08:40", end: "11:18", vyvoj: "5-P-2", pauses: 1, games: 7, opps: ["JAK","TRI","NJ2","OPA","JAB","NJ1","HLU"] },
+  { code: "OPA", start: "08:40", end: "12:18", vyvoj: "2-P-1-P-2-P-3", pauses: 3, games: 8, opps: ["NJ2","NJ1","VIT","BRZ","PRO","VSE","JAK","RAC"] },
+  { code: "TRI", start: "08:40", end: "12:18", vyvoj: "3-P-1-P-1-P-3", pauses: 3, games: 8, opps: ["NJ1","VIT","VSE","JAK","HLU","JAB","RAC","BRZ"] },
+  { code: "HLU", start: "08:40", end: "11:18", vyvoj: "3-P-4", pauses: 1, games: 7, opps: ["JAB","NJ2","JAK","BRZ","PRO","TRI","VIT"] },
+  { code: "JAK", start: "08:40", end: "12:18", vyvoj: "3-P-2-P-1-P-2", pauses: 3, games: 8, opps: ["VIT","JAB","HLU","TRI","RAC","VSE","OPA","PRO"] },
+  { code: "NJ2", start: "08:40", end: "12:18", vyvoj: "3-P-1-P-1-P-3", pauses: 3, games: 8, opps: ["OPA","HLU","VIT","RAC","JAB","NJ1","BRZ","VSE"] },
+  { code: "RAC", start: "09:40", end: "12:38", vyvoj: "3-P-5", pauses: 1, games: 8, opps: ["VSE","NJ2","JAK","NJ1","BRZ","TRI","OPA","PRO"] },
+  { code: "BRZ", start: "09:40", end: "12:38", vyvoj: "3-P-5", pauses: 1, games: 8, opps: ["JAB","HLU","OPA","PRO","RAC","NJ2","TRI","VSE"] },
+  { code: "VSE", start: "09:20", end: "12:38", vyvoj: "2-P-1-P-5", pauses: 2, games: 8, opps: ["TRI","RAC","NJ1","JAK","OPA","PRO","NJ2","BRZ"] },
+  { code: "PRO", start: "09:20", end: "12:38", vyvoj: "2-P-3-P-3", pauses: 2, games: 8, opps: ["JAB","NJ1","HLU","OPA","BRZ","VSE","JAK","RAC"] },
+];
+
+const ROUNDS = [
+  { r: 1, time: "08:40–08:58", matches: [{ field: 1, a: "OPA", b: "NJ2" }, { field: 2, a: "JAB", b: "HLU" }, { field: 3, a: "NJ1", b: "TRI" }, { field: 4, a: "VIT", b: "JAK" }],
+    pause: [], notYet: ["RAC","BRZ","VSE","PRO"], finished: [] },
+  { r: 2, time: "09:00–09:18", matches: [{ field: 1, a: "NJ1", b: "OPA" }, { field: 2, a: "JAB", b: "JAK" }, { field: 3, a: "HLU", b: "NJ2" }, { field: 4, a: "VIT", b: "TRI" }],
+    pause: [], notYet: ["RAC","BRZ","VSE","PRO"], finished: [] },
+  { r: 3, time: "09:20–09:38", matches: [{ field: 1, a: "HLU", b: "JAK" }, { field: 2, a: "VIT", b: "NJ2" }, { field: 3, a: "TRI", b: "VSE" }, { field: 4, a: "JAB", b: "PRO" }],
+    pause: ["NJ1","OPA"], notYet: ["RAC","BRZ"], finished: [] },
+  { r: 4, time: "09:40–09:58", matches: [{ field: 1, a: "RAC", b: "VSE" }, { field: 2, a: "NJ1", b: "PRO" }, { field: 3, a: "JAB", b: "BRZ" }, { field: 4, a: "VIT", b: "OPA" }],
+    pause: ["TRI","HLU","JAK","NJ2"], notYet: [], finished: [] },
+  { r: 5, time: "10:00–10:18", matches: [{ field: 1, a: "JAB", b: "VIT" }, { field: 2, a: "HLU", b: "BRZ" }, { field: 3, a: "TRI", b: "JAK" }, { field: 4, a: "NJ2", b: "RAC" }],
+    pause: ["NJ1","OPA","VSE","PRO"], notYet: [], finished: [] },
+  { r: 6, time: "10:20–10:38", matches: [{ field: 1, a: "JAK", b: "RAC" }, { field: 2, a: "NJ1", b: "VSE" }, { field: 3, a: "OPA", b: "BRZ" }, { field: 4, a: "HLU", b: "PRO" }],
+    pause: ["JAB","VIT","TRI","NJ2"], notYet: [], finished: [] },
+  { r: 7, time: "10:40–10:58", matches: [{ field: 1, a: "NJ1", b: "VIT" }, { field: 2, a: "JAB", b: "NJ2" }, { field: 3, a: "OPA", b: "PRO" }, { field: 4, a: "TRI", b: "HLU" }],
+    pause: ["JAK","RAC","BRZ","VSE"], notYet: [], finished: [] },
+  { r: 8, time: "11:00–11:18", matches: [{ field: 1, a: "NJ1", b: "RAC" }, { field: 2, a: "JAK", b: "VSE" }, { field: 3, a: "BRZ", b: "PRO" }, { field: 4, a: "VIT", b: "HLU" }],
+    pause: ["JAB","OPA","TRI","NJ2"], notYet: [], finished: [] },
+  { r: 9, time: "11:20–11:38", matches: [{ field: 1, a: "RAC", b: "BRZ" }, { field: 2, a: "OPA", b: "VSE" }, { field: 3, a: "JAB", b: "TRI" }, { field: 4, a: "NJ1", b: "NJ2" }],
+    pause: ["JAK","PRO"], notYet: [], finished: ["VIT","HLU"] },
+  { r: 10, time: "11:40–11:58", matches: [{ field: 1, a: "VSE", b: "PRO" }, { field: 2, a: "TRI", b: "RAC" }, { field: 3, a: "NJ2", b: "BRZ" }, { field: 4, a: "OPA", b: "JAK" }],
+    pause: [], notYet: [], finished: ["NJ1","JAB","VIT","HLU"] },
+  { r: 11, time: "12:00–12:18", matches: [{ field: 1, a: "TRI", b: "BRZ" }, { field: 2, a: "JAK", b: "PRO" }, { field: 3, a: "OPA", b: "RAC" }, { field: 4, a: "NJ2", b: "VSE" }],
+    pause: [], notYet: [], finished: ["NJ1","JAB","VIT","HLU"] },
+  { r: 12, time: "12:20–12:38", matches: [{ field: 2, a: "BRZ", b: "VSE" }, { field: 3, a: "RAC", b: "PRO" }],
+    pause: [], notYet: [], finished: ["NJ1","JAB","VIT","OPA","TRI","HLU","JAK","NJ2"] },
+];
+
+// --- Build team table ---
+function formatVyvoj(s) {
+  return s.split("").map(ch => ch === "P" ? '<span class="p">P</span>' : ch).join("");
+}
+const body = document.getElementById("teams-body");
+const teamsSorted = [...TEAMS].sort((a, b) => {
+  if (a.start !== b.start) return a.start.localeCompare(b.start);
+  return a.code.localeCompare(b.code);
+});
+for (const t of teamsSorted) {
+  const tr = document.createElement("tr");
+  const gwarn = t.games < 7 ? " warn" : "";
+  tr.innerHTML = `
+    <td>
+      <div class="team-name">
+        <span class="team-code">${t.code}</span>
+        <span class="team-full">${FULL_NAMES[t.code]}</span>
+      </div>
+    </td>
+    <td class="time-col">${t.start}</td>
+    <td class="time-col">${t.end}</td>
+    <td class="vyvoj">${formatVyvoj(t.vyvoj)}</td>
+    <td class="num-cell">${t.pauses}</td>
+    <td class="num-cell"><span class="games-count${gwarn}">${t.games}</span></td>
+    <td class="opponents">${t.opps.map(o => `<span class="op">${o}</span>`).join("")}</td>
+  `;
+  body.appendChild(tr);
+}
+
+// --- Build round cards ---
+const roundsEl = document.getElementById("rounds");
+for (const rnd of ROUNDS) {
+  const card = document.createElement("div");
+  card.className = "round-card";
+  const mList = rnd.matches.sort((a,b)=>a.field-b.field).map(m => `
+    <div class="match">
+      <div class="match-field">H${m.field}</div>
+      <div class="m-team">${m.a}</div>
+      <div class="m-vs">×</div>
+      <div class="m-team right">${m.b}</div>
+    </div>
+  `).join("");
+  let footHtml = "";
+  if (rnd.pause.length) footHtml += `
+    <div class="foot-row">
+      <div class="foot-label">Pauza</div>
+      <div class="foot-teams pause">${rnd.pause.join(" · ")}</div>
+    </div>`;
+  if (rnd.notYet.length) footHtml += `
+    <div class="foot-row">
+      <div class="foot-label">Přijíždí</div>
+      <div class="foot-teams arriving">${rnd.notYet.join(" · ")}</div>
+    </div>`;
+  if (rnd.finished.length) footHtml += `
+    <div class="foot-row">
+      <div class="foot-label">Dohráli</div>
+      <div class="foot-teams done">${rnd.finished.join(" · ")}</div>
+    </div>`;
+
+  card.innerHTML = `
+    <div class="round-head">
+      <div class="round-num">
+        <span class="round-label">Kolo</span>
+        <span class="round-n">${rnd.r}</span>
+      </div>
+      <div class="round-time">${rnd.time}</div>
+    </div>
+    <div class="match-list">${mList}</div>
+    ${footHtml ? `<div class="round-foot">${footHtml}</div>` : ""}
+  `;
+  roundsEl.appendChild(card);
+}
+</script>
