@@ -57,6 +57,7 @@
   html { scroll-behavior: smooth; }
   section[id], .info-card[id] { scroll-margin-top: 20px; }
 
+  html, body { overflow-x: hidden; }
   body {
     margin: 0;
     background: var(--ground);
@@ -71,6 +72,7 @@
     max-width: 1180px;
     margin: 0 auto;
     padding: 48px 32px 80px;
+    overflow-x: clip;
   }
 
   /* HEADER */
@@ -191,6 +193,32 @@
   @media (max-width: 640px) {
     .lang { top: 20px; right: 16px; }
   }
+
+
+  /* VARIANT SWITCH */
+  .variant-switch {
+    display: inline-flex;
+    align-items: stretch;
+    background: var(--amber-tint);
+    border: 1px solid var(--amber);
+    border-radius: 4px;
+    padding: 3px;
+    font-size: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    gap: 2px;
+  }
+  .variant-switch a, .variant-switch span {
+    padding: 6px 14px;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-radius: 2px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background 0.15s, color 0.15s;
+  }
+  .variant-switch a:hover { background: rgba(198, 122, 30, 0.15); color: var(--ink); }
+  .variant-switch span.active { background: var(--amber); color: var(--surface); }
 
   /* MAP */
   .map-wrap {
@@ -458,6 +486,7 @@
   /* TEAM TABLE */
   .table-wrap {
     overflow-x: auto;
+    width: 100%;
     max-width: 100%;
     min-width: 0;
     border: 1px solid var(--line);
@@ -466,7 +495,6 @@
   }
   table.teams {
     width: 100%;
-    min-width: 780px;
     border-collapse: collapse;
     font-size: 13.5px;
     font-variant-numeric: tabular-nums;
@@ -550,6 +578,7 @@
     font-size: 12px;
     color: var(--ink-2);
     line-height: 1.5;
+    max-width: 300px;
   }
   .opponents .op {
     display: inline-block;
@@ -737,6 +766,255 @@
     .head { grid-template-columns: 1fr; align-items: start; }
     .head-meta { text-align: left; }
   }
+
+  /* OVERFLOW GUARD - agresivni */
+  html, body { max-width: 100vw; overflow-x: hidden !important; }
+  .page { overflow-x: hidden; }
+
+  /* Zvyrazneni hriste v round-cards */
+  .match-field {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: var(--pitch);
+    color: var(--surface) !important;
+    padding: 4px 7px;
+    border-radius: 3px;
+    font-size: 11px !important;
+    font-weight: 700;
+    min-width: 32px;
+    letter-spacing: 0.02em;
+  }
+  .match {
+    padding: 9px 0 !important;
+    gap: 8px !important;
+  }
+  .m-team {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+  .m-vs {
+    font-size: 11px !important;
+    color: var(--muted) !important;
+    padding: 0 8px !important;
+  }
+
+  /* Per-team matrix */
+  .matrices {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 14px;
+    min-width: 0;
+  }
+  .matrix-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 12px 14px 14px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+    overflow: hidden;
+  }
+  .matrix-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .matrix-name {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .matrix-name .team-code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--pitch);
+    background: transparent;
+    padding: 2px 6px;
+    border: 1px solid var(--pitch);
+    border-radius: 3px;
+  }
+  .matrix-name .team-full {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .matrix-meta {
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  table.matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    table-layout: fixed;
+  }
+  table.matrix-table th, table.matrix-table td {
+    border: 1px solid var(--line);
+    text-align: center;
+    padding: 3px 1px;
+    height: 22px;
+    vertical-align: middle;
+    overflow: hidden;
+  }
+  table.matrix-table th {
+    background: var(--grey-tint);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 9.5px;
+    letter-spacing: 0.03em;
+  }
+
+  table.matrix-table th .mh-num { font-size: 10px; font-weight: 700; line-height: 1.1; }
+  table.matrix-table th .mh-time { font-size: 8px; font-weight: 500; color: var(--muted); line-height: 1.2; margin-top: 1px; letter-spacing: 0; }
+  table.matrix-table th.row-label {
+    width: 30px;
+    background: var(--grey-tint);
+  }
+  table.matrix-table td.play {
+    background: var(--pitch);
+    color: var(--surface);
+    font-weight: 700;
+    font-size: 10px;
+  }
+  table.matrix-table td.pause-cell {
+    background: var(--amber-tint);
+    color: var(--amber);
+    font-weight: 700;
+    font-size: 9px;
+  }
+  table.matrix-table td.inactive {
+    background: repeating-linear-gradient(
+      45deg,
+      var(--surface),
+      var(--surface) 3px,
+      var(--grey-tint) 3px,
+      var(--grey-tint) 6px
+    );
+  }
+  table.matrix-table tr.status-row td {
+    height: 16px;
+    font-size: 9px;
+    background: var(--surface);
+  }
+
+  @media (max-width: 640px) {
+    .matrices { grid-template-columns: 1fr; }
+    table.matrix-table { font-size: 9.5px; }
+    table.matrix-table th, table.matrix-table td { padding: 2px 0; }
+  }
+
+
+  /* FIELD SCHEDULES */
+  .fields-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 14px;
+    min-width: 0;
+  }
+  .field-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+    overflow: hidden;
+  }
+  .field-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--pitch);
+  }
+  .field-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pitch);
+    color: var(--surface);
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+    font-size: 13px;
+  }
+  .field-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  table.field-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  table.field-table th, table.field-table td {
+    padding: 4px 6px;
+    border-bottom: 1px dashed var(--line);
+    vertical-align: middle;
+  }
+  table.field-table tbody tr:last-child td { border-bottom: none; }
+  table.field-table .ft-round {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    color: var(--muted);
+    width: 32px;
+  }
+  table.field-table .ft-time {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-2);
+    width: 46px;
+    white-space: nowrap;
+  }
+  table.field-table .ft-match {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  table.field-table .ft-match .home,
+  table.field-table .ft-match .away {
+    display: inline-block;
+    min-width: 34px;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    padding: 1px 4px;
+    background: var(--grey-tint);
+    border-radius: 3px;
+  }
+  table.field-table .ft-match .vs {
+    color: var(--muted);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  table.field-table tr.empty td.ft-round,
+  table.field-table tr.empty td.ft-time,
+  table.field-table tr.empty td {
+    color: var(--line-strong);
+    font-style: italic;
+  }
+  table.field-table tr.empty .ft-match {
+    color: var(--muted);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 11px;
+  }
+
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -746,10 +1024,9 @@
 <div class="page" style="position: relative;">
 
   <div class="lang" role="group" aria-label="Language">
-    <a href="index.html">🇨🇿 CZ</a>
-    <a href="index-pl.html" class="active">🇵🇱 PL</a>
+    <a href="index-v2.html">🇨🇿 CZ</a>
+    <a href="index-v2-pl.html" class="active">🇵🇱 PL</a>
   </div>
-
   <header class="head">
     <div>
       <div class="eyebrow">Turniej U9 · Informacje &amp; program</div>
@@ -757,9 +1034,9 @@
       <p class="date-line">Sobota, 5 września 2026 &nbsp;·&nbsp; FK Nový Jičín</p>
     </div>
     <div class="head-meta">
-      <div><strong>12</strong> drużyn &nbsp;·&nbsp; <strong>12</strong> rund</div>
-      <div><strong>46</strong> meczów &nbsp;·&nbsp; <strong>4</strong> boiska</div>
-      <div>08:40 → 12:38 &nbsp;·&nbsp; runda po 20 min</div>
+      <div><strong>13</strong> drużyn &nbsp;·&nbsp; <strong>13</strong> rund</div>
+      <div><strong>49</strong> meczów &nbsp;·&nbsp; <strong>4</strong> boiska</div>
+      <div>08:40 → 12:58 &nbsp;·&nbsp; runda po 20 min</div>
     </div>
   </header>
 
@@ -780,8 +1057,8 @@
     </div>
     <div class="kpi">
       <div class="kpi-label">Ostatni mecz</div>
-      <div class="kpi-value">12:38</div>
-      <div class="kpi-sub">Koniec rundy 12</div>
+      <div class="kpi-value">12:58</div>
+      <div class="kpi-sub">Koniec rundy 13</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Blok</div>
@@ -790,7 +1067,7 @@
     </div>
     <div class="kpi">
       <div class="kpi-label">Meczów w sumie</div>
-      <div class="kpi-value">46</div>
+      <div class="kpi-value">49</div>
       <div class="kpi-sub">Bez rewanżów</div>
     </div>
     <div class="kpi">
@@ -858,7 +1135,6 @@
       <div class="map-mark"><span class="map-mark-icon amber">🥨</span> Bufet</div>
     </div>
   </div>
-  </div>
 
   <!-- OVERVIEW TABLE -->
   <section id="tymy">
@@ -883,6 +1159,20 @@
   </section>
 
   <!-- ROUND CARDS -->
+  <!-- MACIERZE PER DRUZYNA -->
+  <section id="rozpis-tymu">
+    <h2>Harmonogram wg drużyn</h2>
+    <p class="section-hint">Dla każdej drużyny: w której rundzie gra na którym boisku (B1–B4). <span style="color:var(--pitch); font-weight:600;">Zielona</span> = mecz (kod rywala). <span style="color:var(--amber); font-weight:600;">Pomarańczowa P</span> = przerwa. Kreskowane = poza oknem gry.</p>
+    <div class="matrices" id="matrices"></div>
+  </section>
+
+  <!-- HARMONOGRAM WG BOISK -->
+  <section id="rozpis-hrist">
+    <h2>Harmonogram wg boisk</h2>
+    <p class="section-hint">Dla każdego boiska: runda, godzina rozpoczęcia i mecz. Pusty wiersz = na boisku w danej rundzie nie ma meczu.</p>
+    <div class="fields-grid" id="fields-grid"></div>
+  </section>
+
   <section id="harmonogram">
     <h2>Harmonogram rund</h2>
     <p class="section-hint">Zegar prowadzony centralnie. Każdy blok: 18 min gry + 2 min zmiana.</p>
@@ -905,49 +1195,53 @@ const FULL_NAMES = {
   "RAC": "Unia Racibórz 🇵🇱",
   "BRZ": "LKS Brzezina Osiek 🇵🇱",
   "VSE": "FC Fastav Vsetín",
-  "PRO": "1.SK Prostějov",
+  "PRO": "1.SK Prostějov 1",
+  "PRO2": "1.SK Prostějov 2",
 };
 
 const TEAMS = [
-  { code: "NJ1", start: "08:40", end: "11:38", vyvoj: "2-P-1-P-4", pauses: 2, games: 7, opps: ["TRI","OPA","PRO","VSE","VIT","RAC","NJ2"] },
-  { code: "JAB", start: "08:40", end: "11:38", vyvoj: "5-P-1-P-1", pauses: 2, games: 7, opps: ["HLU","JAK","PRO","BRZ","VIT","NJ2","TRI"] },
-  { code: "VIT", start: "08:40", end: "11:18", vyvoj: "5-P-2", pauses: 1, games: 7, opps: ["JAK","TRI","NJ2","OPA","JAB","NJ1","HLU"] },
-  { code: "OPA", start: "08:40", end: "12:18", vyvoj: "2-P-1-P-2-P-3", pauses: 3, games: 8, opps: ["NJ2","NJ1","VIT","BRZ","PRO","VSE","JAK","RAC"] },
-  { code: "TRI", start: "08:40", end: "12:18", vyvoj: "3-P-1-P-1-P-3", pauses: 3, games: 8, opps: ["NJ1","VIT","VSE","JAK","HLU","JAB","RAC","BRZ"] },
-  { code: "HLU", start: "08:40", end: "11:18", vyvoj: "3-P-4", pauses: 1, games: 7, opps: ["JAB","NJ2","JAK","BRZ","PRO","TRI","VIT"] },
-  { code: "JAK", start: "08:40", end: "12:18", vyvoj: "3-P-2-P-1-P-2", pauses: 3, games: 8, opps: ["VIT","JAB","HLU","TRI","RAC","VSE","OPA","PRO"] },
-  { code: "NJ2", start: "08:40", end: "12:18", vyvoj: "3-P-1-P-1-P-3", pauses: 3, games: 8, opps: ["OPA","HLU","VIT","RAC","JAB","NJ1","BRZ","VSE"] },
-  { code: "RAC", start: "09:40", end: "12:38", vyvoj: "3-P-5", pauses: 1, games: 8, opps: ["VSE","NJ2","JAK","NJ1","BRZ","TRI","OPA","PRO"] },
-  { code: "BRZ", start: "09:40", end: "12:38", vyvoj: "3-P-5", pauses: 1, games: 8, opps: ["JAB","HLU","OPA","PRO","RAC","NJ2","TRI","VSE"] },
-  { code: "VSE", start: "09:20", end: "12:38", vyvoj: "2-P-1-P-5", pauses: 2, games: 8, opps: ["TRI","RAC","NJ1","JAK","OPA","PRO","NJ2","BRZ"] },
-  { code: "PRO", start: "09:20", end: "12:38", vyvoj: "2-P-3-P-3", pauses: 2, games: 8, opps: ["JAB","NJ1","HLU","OPA","BRZ","VSE","JAK","RAC"] },
+  { code: "NJ1", start: "08:40", end: "11:38", vyvoj: "3-P-1-P-3", pauses: 2, games: 7, opps: ["TRI", "OPA", "PRO", "BRZ", "HLU", "VIT", "PRO2"] },
+  { code: "JAB", start: "08:40", end: "11:38", vyvoj: "3-P-2-P-2", pauses: 2, games: 7, opps: ["HLU", "JAK", "VSE", "VIT", "PRO", "TRI", "RAC"] },
+  { code: "VIT", start: "08:40", end: "11:18", vyvoj: "3-P-4", pauses: 1, games: 7, opps: ["JAK", "TRI", "OPA", "JAB", "HLU", "RAC", "NJ1"] },
+  { code: "OPA", start: "08:40", end: "12:18", vyvoj: "3-P-1-P-1-P-3", pauses: 3, games: 8, opps: ["NJ2", "NJ1", "VIT", "RAC", "PRO2", "PRO", "BRZ", "JAK"] },
+  { code: "TRI", start: "08:40", end: "12:38", vyvoj: "2-P-1-P-1-P-1-P-3", pauses: 4, games: 8, opps: ["NJ1", "VIT", "NJ2", "VSE", "JAB", "PRO", "RAC", "PRO2"] },
+  { code: "HLU", start: "08:40", end: "11:18", vyvoj: "4-P-3", pauses: 1, games: 7, opps: ["JAB", "NJ2", "JAK", "VSE", "VIT", "NJ1", "BRZ"] },
+  { code: "JAK", start: "08:40", end: "12:18", vyvoj: "3-P-1-P-1-P-3", pauses: 3, games: 8, opps: ["VIT", "JAB", "HLU", "PRO2", "PRO", "BRZ", "NJ2", "OPA"] },
+  { code: "NJ2", start: "08:40", end: "12:38", vyvoj: "2-P-1-P-1-P-1-P-3", pauses: 4, games: 8, opps: ["OPA", "HLU", "TRI", "BRZ", "VSE", "JAK", "PRO2", "RAC"] },
+  { code: "RAC", start: "09:40", end: "12:58", vyvoj: "2-P-1-P-5", pauses: 2, games: 8, opps: ["PRO2", "OPA", "VIT", "JAB", "VSE", "TRI", "NJ2", "BRZ"] },
+  { code: "BRZ", start: "09:40", end: "12:58", vyvoj: "3-P-3-P-2", pauses: 2, games: 8, opps: ["PRO", "NJ1", "NJ2", "HLU", "JAK", "OPA", "VSE", "RAC"] },
+  { code: "VSE", start: "09:20", end: "12:58", vyvoj: "2-P-1-P-1-P-4", pauses: 3, games: 8, opps: ["JAB", "HLU", "TRI", "NJ2", "RAC", "PRO", "BRZ", "PRO2"] },
+  { code: "PRO", start: "09:20", end: "12:18", vyvoj: "2-P-2-P-3", pauses: 2, games: 7, opps: ["NJ1", "BRZ", "JAB", "JAK", "OPA", "TRI", "VSE"] },
+  { code: "PRO2", start: "09:40", end: "12:58", vyvoj: "2-P-1-P-1-P-3", pauses: 3, games: 7, opps: ["RAC", "JAK", "OPA", "NJ1", "NJ2", "TRI", "VSE"] },
 ];
 
 const ROUNDS = [
-  { r: 1, time: "08:40–08:58", matches: [{ field: 1, a: "OPA", b: "NJ2" }, { field: 2, a: "NJ1", b: "TRI" }, { field: 3, a: "JAB", b: "HLU" }, { field: 4, a: "VIT", b: "JAK" }],
-    pause: [], notYet: ["RAC","BRZ","VSE","PRO"], finished: [] },
-  { r: 2, time: "09:00–09:18", matches: [{ field: 1, a: "NJ1", b: "OPA" }, { field: 2, a: "HLU", b: "NJ2" }, { field: 3, a: "JAB", b: "JAK" }, { field: 4, a: "VIT", b: "TRI" }],
-    pause: [], notYet: ["RAC","BRZ","VSE","PRO"], finished: [] },
-  { r: 3, time: "09:20–09:38", matches: [{ field: 1, a: "VIT", b: "NJ2" }, { field: 2, a: "HLU", b: "JAK" }, { field: 3, a: "TRI", b: "VSE" }, { field: 4, a: "JAB", b: "PRO" }],
-    pause: ["NJ1","OPA"], notYet: ["RAC","BRZ"], finished: [] },
-  { r: 4, time: "09:40–09:58", matches: [{ field: 1, a: "NJ1", b: "PRO" }, { field: 2, a: "RAC", b: "VSE" }, { field: 3, a: "JAB", b: "BRZ" }, { field: 4, a: "VIT", b: "OPA" }],
-    pause: ["TRI","HLU","JAK","NJ2"], notYet: [], finished: [] },
-  { r: 5, time: "10:00–10:18", matches: [{ field: 1, a: "NJ2", b: "RAC" }, { field: 2, a: "JAB", b: "VIT" }, { field: 3, a: "HLU", b: "BRZ" }, { field: 4, a: "TRI", b: "JAK" }],
-    pause: ["NJ1","OPA","VSE","PRO"], notYet: [], finished: [] },
-  { r: 6, time: "10:20–10:38", matches: [{ field: 1, a: "NJ1", b: "VSE" }, { field: 2, a: "JAK", b: "RAC" }, { field: 3, a: "OPA", b: "BRZ" }, { field: 4, a: "HLU", b: "PRO" }],
-    pause: ["JAB","VIT","TRI","NJ2"], notYet: [], finished: [] },
-  { r: 7, time: "10:40–10:58", matches: [{ field: 1, a: "NJ1", b: "VIT" }, { field: 2, a: "JAB", b: "NJ2" }, { field: 3, a: "OPA", b: "PRO" }, { field: 4, a: "TRI", b: "HLU" }],
-    pause: ["JAK","RAC","BRZ","VSE"], notYet: [], finished: [] },
-  { r: 8, time: "11:00–11:18", matches: [{ field: 1, a: "NJ1", b: "RAC" }, { field: 2, a: "JAK", b: "VSE" }, { field: 3, a: "BRZ", b: "PRO" }, { field: 4, a: "VIT", b: "HLU" }],
-    pause: ["JAB","OPA","TRI","NJ2"], notYet: [], finished: [] },
-  { r: 9, time: "11:20–11:38", matches: [{ field: 1, a: "NJ1", b: "NJ2" }, { field: 2, a: "RAC", b: "BRZ" }, { field: 3, a: "OPA", b: "VSE" }, { field: 4, a: "JAB", b: "TRI" }],
-    pause: ["JAK","PRO"], notYet: [], finished: ["VIT","HLU"] },
-  { r: 10, time: "11:40–11:58", matches: [{ field: 1, a: "NJ2", b: "BRZ" }, { field: 2, a: "VSE", b: "PRO" }, { field: 3, a: "TRI", b: "RAC" }, { field: 4, a: "OPA", b: "JAK" }],
-    pause: [], notYet: [], finished: ["NJ1","JAB","VIT","HLU"] },
-  { r: 11, time: "12:00–12:18", matches: [{ field: 1, a: "NJ2", b: "VSE" }, { field: 2, a: "TRI", b: "BRZ" }, { field: 3, a: "JAK", b: "PRO" }, { field: 4, a: "OPA", b: "RAC" }],
-    pause: [], notYet: [], finished: ["NJ1","JAB","VIT","HLU"] },
-  { r: 12, time: "12:20–12:38", matches: [{ field: 2, a: "BRZ", b: "VSE" }, { field: 3, a: "RAC", b: "PRO" }],
-    pause: [], notYet: [], finished: ["NJ1","JAB","VIT","OPA","TRI","HLU","JAK","NJ2"] },
+  { r: 1, time: "08:40–08:58", matches: [{ field: 1, a: "NJ1", b: "TRI" }, { field: 2, a: "OPA", b: "NJ2" }, { field: 3, a: "VIT", b: "JAK" }, { field: 4, a: "JAB", b: "HLU" }],
+    pause: [], notYet: ["RAC", "BRZ", "VSE", "PRO", "PRO2"], finished: [] },
+  { r: 2, time: "09:00–09:18", matches: [{ field: 1, a: "NJ1", b: "OPA" }, { field: 2, a: "HLU", b: "NJ2" }, { field: 3, a: "VIT", b: "TRI" }, { field: 4, a: "JAB", b: "JAK" }],
+    pause: [], notYet: ["RAC", "BRZ", "VSE", "PRO", "PRO2"], finished: [] },
+  { r: 3, time: "09:20–09:38", matches: [{ field: 1, a: "NJ1", b: "PRO" }, { field: 2, a: "JAB", b: "VSE" }, { field: 3, a: "VIT", b: "OPA" }, { field: 4, a: "HLU", b: "JAK" }],
+    pause: ["TRI", "NJ2"], notYet: ["RAC", "BRZ", "PRO2"], finished: [] },
+  { r: 4, time: "09:40–09:58", matches: [{ field: 1, a: "TRI", b: "NJ2" }, { field: 2, a: "BRZ", b: "PRO" }, { field: 3, a: "HLU", b: "VSE" }, { field: 4, a: "RAC", b: "PRO2" }],
+    pause: ["NJ1", "JAB", "VIT", "OPA", "JAK"], notYet: [], finished: [] },
+  { r: 5, time: "10:00–10:18", matches: [{ field: 1, a: "NJ1", b: "BRZ" }, { field: 2, a: "JAK", b: "PRO2" }, { field: 3, a: "OPA", b: "RAC" }, { field: 4, a: "JAB", b: "VIT" }],
+    pause: ["TRI", "HLU", "NJ2", "VSE", "PRO"], notYet: [], finished: [] },
+  { r: 6, time: "10:20–10:38", matches: [{ field: 1, a: "NJ2", b: "BRZ" }, { field: 2, a: "VIT", b: "HLU" }, { field: 3, a: "JAB", b: "PRO" }, { field: 4, a: "TRI", b: "VSE" }],
+    pause: ["NJ1", "OPA", "JAK", "RAC", "PRO2"], notYet: [], finished: [] },
+  { r: 7, time: "10:40–10:58", matches: [{ field: 1, a: "NJ1", b: "HLU" }, { field: 2, a: "JAK", b: "PRO" }, { field: 3, a: "VIT", b: "RAC" }, { field: 4, a: "OPA", b: "PRO2" }],
+    pause: ["JAB", "TRI", "NJ2", "BRZ", "VSE"], notYet: [], finished: [] },
+  { r: 8, time: "11:00–11:18", matches: [{ field: 1, a: "NJ1", b: "VIT" }, { field: 2, a: "HLU", b: "BRZ" }, { field: 3, a: "JAB", b: "TRI" }, { field: 4, a: "NJ2", b: "VSE" }],
+    pause: ["OPA", "JAK", "RAC", "PRO", "PRO2"], notYet: [], finished: [] },
+  { r: 9, time: "11:20–11:38", matches: [{ field: 1, a: "NJ1", b: "PRO2" }, { field: 2, a: "JAK", b: "BRZ" }, { field: 3, a: "JAB", b: "RAC" }, { field: 4, a: "OPA", b: "PRO" }],
+    pause: ["TRI", "NJ2", "VSE"], notYet: [], finished: ["VIT", "HLU"] },
+  { r: 10, time: "11:40–11:58", matches: [{ field: 1, a: "JAK", b: "NJ2" }, { field: 2, a: "RAC", b: "VSE" }, { field: 3, a: "OPA", b: "BRZ" }, { field: 4, a: "TRI", b: "PRO" }],
+    pause: ["PRO2"], notYet: [], finished: ["NJ1", "JAB", "VIT", "HLU"] },
+  { r: 11, time: "12:00–12:18", matches: [{ field: 1, a: "NJ2", b: "PRO2" }, { field: 2, a: "VSE", b: "PRO" }, { field: 3, a: "OPA", b: "JAK" }, { field: 4, a: "TRI", b: "RAC" }],
+    pause: ["BRZ"], notYet: [], finished: ["NJ1", "JAB", "VIT", "HLU"] },
+  { r: 12, time: "12:20–12:38", matches: [{ field: 1, a: "NJ2", b: "RAC" }, { field: 2, a: "BRZ", b: "VSE" }, { field: 3, a: "TRI", b: "PRO2" }],
+    pause: [], notYet: [], finished: ["NJ1", "JAB", "VIT", "OPA", "HLU", "JAK", "PRO"] },
+  { r: 13, time: "12:40–12:58", matches: [{ field: 3, a: "VSE", b: "PRO2" }, { field: 4, a: "RAC", b: "BRZ" }],
+    pause: [], notYet: [], finished: ["NJ1", "JAB", "VIT", "OPA", "TRI", "HLU", "JAK", "NJ2", "PRO"] },
 ];
 
 // --- Build team table ---
@@ -1022,4 +1316,98 @@ for (const rnd of ROUNDS) {
   `;
   roundsEl.appendChild(card);
 }
+
+// --- Build per-team matrix ---
+(function() {
+  const matEl = document.getElementById("matrices");
+  if (!matEl) return;
+  const FIELD_LABEL = "B"; // CZ = "H"
+  for (const team of TEAMS) {
+    const card = document.createElement("div");
+    card.className = "matrix-card";
+
+    // Pre-compute team status per round
+    const status = {}; // r -> {kind, field?, opp?}
+    for (const rnd of ROUNDS) {
+      const m = rnd.matches.find(mm => mm.a === team.code || mm.b === team.code);
+      if (m) {
+        const opp = m.a === team.code ? m.b : m.a;
+        status[rnd.r] = {kind: "play", field: m.field, opp};
+      } else if (rnd.pause.includes(team.code)) {
+        status[rnd.r] = {kind: "pause"};
+      } else {
+        status[rnd.r] = {kind: "inactive"};
+      }
+    }
+
+    let html = `<div class="matrix-head">
+      <div class="matrix-name">
+        <span class="team-code">${team.code}</span>
+        <span class="team-full">${FULL_NAMES[team.code]}</span>
+      </div>
+      <span class="matrix-meta">${team.games} meczów · ${team.start}–${team.end}</span>
+    </div>
+    <table class="matrix-table">
+      <thead><tr><th class="row-label"></th>${ROUNDS.map(r => `<th><div class="mh-num">R${r.r}</div><div class="mh-time">(${r.time.split("–")[0]})</div></th>`).join("")}</tr></thead>
+      <tbody>`;
+
+    for (let f = 1; f <= 4; f++) {
+      html += `<tr><th class="row-label">${FIELD_LABEL}${f}</th>`;
+      for (const rnd of ROUNDS) {
+        const st = status[rnd.r];
+        if (st.kind === "play" && st.field === f) {
+          html += `<td class="play" title="Runda ${rnd.r} — ${FIELD_LABEL}${f}: vs ${st.opp}">${st.opp}</td>`;
+        } else if (st.kind === "inactive") {
+          html += `<td class="inactive" title="Poza oknem gry"></td>`;
+        } else {
+          html += `<td></td>`;
+        }
+      }
+      html += `</tr>`;
+    }
+
+    // Status row for pauses
+    html += `<tr class="status-row"><th class="row-label" style="font-size:8.5px;">stan</th>`;
+    for (const rnd of ROUNDS) {
+      const st = status[rnd.r];
+      if (st.kind === "pause") html += `<td class="pause-cell" title="Runda ${rnd.r}: przerwa">P</td>`;
+      else if (st.kind === "inactive") html += `<td class="inactive"></td>`;
+      else html += `<td style="color:var(--muted);">·</td>`;
+    }
+    html += `</tr></tbody></table>`;
+
+    card.innerHTML = html;
+    matEl.appendChild(card);
+  }
+})();
+
+// --- Build per-field schedules ---
+(function() {
+  const el = document.getElementById("fields-grid");
+  if (!el) return;
+  const FIELD_LABEL = "B";
+  for (let f = 1; f <= 4; f++) {
+    const card = document.createElement("div");
+    card.className = "field-card";
+    let matches = 0;
+    let rows = "";
+    for (const rnd of ROUNDS) {
+      const m = rnd.matches.find(mm => mm.field === f);
+      if (m) {
+        matches++;
+        const startT = rnd.time.split("–")[0];
+        rows += `<tr><td class="ft-round">R${rnd.r}</td><td class="ft-time">${startT}</td><td class="ft-match"><span class="home">${m.a}</span><span class="vs">vs</span><span class="away">${m.b}</span></td></tr>`;
+      } else {
+        const startT = rnd.time.split("–")[0];
+        rows += `<tr class="empty"><td class="ft-round">R${rnd.r}</td><td class="ft-time">${startT}</td><td class="ft-match">— wolne —</td></tr>`;
+      }
+    }
+    card.innerHTML = `<div class="field-head">
+      <span class="field-label">${FIELD_LABEL}${f}</span>
+      <span class="field-count">${matches} meczów</span>
+    </div>
+    <table class="field-table"><tbody>${rows}</tbody></table>`;
+    el.appendChild(card);
+  }
+})();
 </script>
